@@ -425,11 +425,15 @@ the DPG Alliance.
 
 | Name | Student ID | Main responsibility |
 |---|---|---|
-| *(fill in)* | *(fill in)* | Database and models |
-| *(fill in)* | *(fill in)* | Controllers, services and reports |
-| *(fill in)* | *(fill in)* | PyQt6 interface |
+| *Momoh Mansaray* | *905006420* | Database and models |
+| *Festus Amadu Kamara* | *905006404* | Controllers, services and reports |
+| *Fuhad Dumbuya* | *905006450* | PyQt6 interface |
+| *Unis Junior Dumbuya* | *905005390* | Database |
+| *Veronica Bullie* | *905005884* |  reports |
+| *Precious A Sandy* | *905005189* | models |
 
-Lecturer: **Amandus Benjamin Coker** – PROG211 Object-Oriented Programming 1.
+
+Lecturer: **Mr Alusine Lavalie** – PROG211 Object-Oriented Programming 1.
 
 ## 14. Licence
 

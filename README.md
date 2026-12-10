@@ -279,6 +279,8 @@ DESRMS/
 │   ├── schema.sql             Tables, constraints, sequence, triggers, view, indexes
 │   ├── seed_data.sql          Demonstration data
 │   ├── constraint_tests.sql   Proves the database rejects bad data
+│   ├── queries.sql            Numbered SQL queries for testing and the presentation
+│   ├── transactions_demo.sql  BEGIN / COMMIT / ROLLBACK / SAVEPOINT demonstration
 │   ├── connection.py          Connection pool, transactions, friendly errors
 │   └── database_manager.py    Every SQL query (parameterised)
 ├── models/                    OOP core: Person, Student, Administrator, AcademicRecord,
@@ -289,7 +291,7 @@ DESRMS/
 │   └── report_generator.py    Report classes + PDF/CSV exporters
 ├── views/                     PyQt6 screens, shared widgets and stylesheet
 ├── assets/icons/              Interface icons
-├── tests/                     95 automated tests
+├── tests/                     102 automated tests
 └── documentation/
     ├── REQUIREMENTS_CHECKLIST.md   Every requirement → code → test
     └── screenshots/
@@ -373,6 +375,16 @@ Design decisions:
   cannot be deleted (`RESTRICT`).
 - **Security:** every query is parameterised; changes and their log entries
   run in one transaction.
+- **More advanced features:** two reporting views (`v_course_statistics`,
+  `v_student_performance`), two functions (`fn_grade_for`,
+  `fn_student_average`) and two stored procedures (`sp_record_result`,
+  `sp_promote_students`). `database/queries.sql` and
+  `database/transactions_demo.sql` contain the SQL used for testing and the
+  presentation.
+
+The full database documentation (physical model, data dictionary, testing
+results) is in the separate **DESRMS Database** repository required by
+DCOMP 114.
 
 ## 10. Testing
 
@@ -380,7 +392,7 @@ Design decisions:
 python -m pytest -v
 ```
 
-**Expected: 95 passed.** Database tests create and use a separate database,
+**Expected: 102 passed.** Database tests create and use a separate database,
 `desrms_test_db`, so your real data is never touched. If PostgreSQL is not
 running, they are skipped rather than failing.
 
@@ -388,7 +400,7 @@ running, they are skipped rather than failing.
 |---|---|
 | `test_student.py`, `test_results.py` | Model classes, validation, grading, data structures |
 | `test_authentication.py` | Hashing, login, lockout, permissions |
-| `test_database.py`, `test_controllers.py`, `test_results_module.py` | Database operations, constraints, business rules |
+| `test_database.py`, `test_database_features.py`, `test_controllers.py`, `test_results_module.py` | Database operations, constraints, views, functions, procedures, business rules |
 | `test_reports.py` | Every report in PDF and CSV |
 | `test_gui.py` | The PyQt6 screens end to end (runs invisibly) |
 
@@ -409,7 +421,7 @@ the DPG Alliance.
 | 5 | **Documentation** | This README (installation, usage, examples, design), commented source code, `documentation/REQUIREMENTS_CHECKLIST.md`, and automated tests that show how each part should behave. |
 | 6 | **Extracting non-PII data** | Every report exports to **CSV** (open, non-proprietary) and **PDF**. The full schema is plain SQL, and PostgreSQL's own tools can export any table. |
 | 7 | **Privacy and applicable laws** | Passwords stored only as salted PBKDF2-SHA256 hashes; database password kept in a `.env` file that is never committed; the repository contains **only fictional demonstration data**. An institution deploying it must follow its own national data-protection rules for student records. |
-| 8 | **Standards and best practices** | Normalised relational design (3NF), SQL constraints and triggers, parameterised queries against SQL injection, transactions, layered architecture, PEP 8 naming, 95 automated tests. |
+| 8 | **Standards and best practices** | Normalised relational design (3NF), SQL constraints and triggers, parameterised queries against SQL injection, transactions, layered architecture, PEP 8 naming, 102 automated tests. |
 | 9 | **Do no harm by design** | Role-based access (only super administrators can delete records or change grading), confirmation before every deletion, account lockout after repeated failed logins, an activity log of all changes, and no collection of data beyond what results management needs. |
 
 ## 12. Known limitations
