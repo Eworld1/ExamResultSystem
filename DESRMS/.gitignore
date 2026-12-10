@@ -1,0 +1,22 @@
+# Secrets - never upload your database password
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# Generated reports
+reports_output/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Launchers created by setup_desrms.py
+Start_DESRMS.bat
+start_desrms.sh
