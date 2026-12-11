@@ -443,6 +443,7 @@ the DPG Alliance.
 | Unis Junior Dumbuya | 905005390 | Database |
 | Veronica Bullie | 905005884 | Reports |
 | Precious A Sandy | 905005189 | Models |
+| Cyril .B. Metzger | 905004648 | Models |
 
 Lecturer: **Amandus Benjamin Coker** – PROG211 Object-Oriented Programming 1.
 
